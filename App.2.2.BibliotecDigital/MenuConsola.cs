@@ -15,6 +15,23 @@ namespace App._2._2.BibliotecDigital
                 this.biblioteca = biblioteca;
             }
 
+            // Método auxiliar para leer opciones de menú de forma segura
+            private int LeerOpcion()
+            {
+                while (true)
+                {
+                    try
+                    {
+                        return int.Parse(Console.ReadLine());
+                    }
+                    catch (FormatException)
+                    {
+                        Console.WriteLine("Error: Debe ingresar un número válido. Intente nuevamente.");
+                        Console.Write("Ingrese el número de la opción deseada: ");
+                    }
+                }
+            }
+
             public void MostrarMenu()
             {
                 int opcion;
@@ -35,8 +52,7 @@ namespace App._2._2.BibliotecDigital
                 Console.WriteLine("==========================================");
                 Console.WriteLine();
                 Console.Write("Ingrese el número de la opción deseada: ");
-
-                    opcion = int.Parse(Console.ReadLine());
+                    opcion = LeerOpcion();
 
                     switch (opcion)
                     {
@@ -78,7 +94,7 @@ namespace App._2._2.BibliotecDigital
                 Console.WriteLine("3. Volver");
                 Console.Write("Seleccione una opción: ");
 
-                int opcion = int.Parse(Console.ReadLine());
+                int opcion = LeerOpcion();
 
                 switch (opcion)
                 {
@@ -109,7 +125,7 @@ namespace App._2._2.BibliotecDigital
                     Console.WriteLine("2. Volver");
                     Console.Write("Seleccione una opción: ");
 
-                    opcion = int.Parse(Console.ReadLine());
+                    opcion = LeerOpcion();
 
                     switch (opcion)
                     {

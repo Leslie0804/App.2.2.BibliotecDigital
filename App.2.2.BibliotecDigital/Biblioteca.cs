@@ -17,6 +17,27 @@ namespace App._2._2.BibliotecDigital
             materiales = new List<Material>();
         }
 
+        // Método auxiliar para leer enteros de forma segura
+        private int LeerEntero(string mensaje)
+        {
+            while (true)
+            {
+                try
+                {
+                    Console.WriteLine(mensaje);
+                    return int.Parse(Console.ReadLine());
+                }
+                catch (FormatException)
+                {
+                    Console.WriteLine("Error: Debe ingresar un número válido. Intente nuevamente.");
+                }
+                catch (OverflowException)
+                {
+                    Console.WriteLine("Error: El número es demasiado grande. Intente nuevamente.");
+                }
+            }
+        }
+
         // Método para registrar un libro
         public void AltaLibro()
         {
@@ -27,12 +48,9 @@ namespace App._2._2.BibliotecDigital
             string autor = Console.ReadLine();
             Console.WriteLine("Ingrese el género del libro (Novela, Ciencia Ficción, Historia, etc.):");
             string genero = Console.ReadLine();
-            Console.WriteLine("Ingrese el año de publicación:");
-            int anio = int.Parse(Console.ReadLine());
-            Console.WriteLine("Ingrese el número de páginas:");
-            int paginas = int.Parse(Console.ReadLine());
-            Console.WriteLine("Ingrese la cantidad en stock:");
-            int stock = int.Parse(Console.ReadLine());
+            int anio = LeerEntero("Ingrese el año de publicación:");
+            int paginas = LeerEntero("Ingrese el número de páginas:");
+            int stock = LeerEntero("Ingrese la cantidad en stock:");
 
             Libro libro = new Libro(titulo, autor, genero, anio, stock, paginas);
             materiales.Add(libro);
@@ -47,14 +65,11 @@ namespace App._2._2.BibliotecDigital
             Console.WriteLine("=== REGISTRAR REVISTA ===");
             Console.WriteLine("Ingrese el título de la revista:");
             string titulo = Console.ReadLine();
-            Console.WriteLine("Ingrese el año de publicación:");
-            int anio = int.Parse(Console.ReadLine());
-            Console.WriteLine("Ingrese el número de edición:");
-            int numeroEdicion = int.Parse(Console.ReadLine());
+            int anio = LeerEntero("Ingrese el año de publicación:");
+            int numeroEdicion = LeerEntero("Ingrese el número de edición:");
             Console.WriteLine("Ingrese el mes de publicación:");
             string mes = Console.ReadLine();
-            Console.WriteLine("Ingrese la cantidad en stock:");
-            int stock = int.Parse(Console.ReadLine());
+            int stock = LeerEntero("Ingrese la cantidad en stock:");
 
             Revista revista = new Revista(titulo, anio, numeroEdicion, mes, stock);
             materiales.Add(revista);
@@ -66,8 +81,7 @@ namespace App._2._2.BibliotecDigital
         // Método para dar de baja un material por ID
         public void BajaMaterial()
         {
-            Console.WriteLine("Ingrese el ID del material a dar de baja:");
-            int id = int.Parse(Console.ReadLine());
+            int id = LeerEntero("Ingrese el ID del material a dar de baja:");
 
             Material materialABorrar = materiales.Find(m => m.Id == id);
             if (materialABorrar != null)
@@ -111,7 +125,7 @@ namespace App._2._2.BibliotecDigital
             if (resultados.Count == 0)
             {
                 Console.WriteLine("No se encontraron materiales con ese término.");
-                Console.Clear();
+                Thread.Sleep(2000);
                 return;
             }
 
@@ -153,16 +167,24 @@ namespace App._2._2.BibliotecDigital
         // Método para actualizar stock de un material
         public void ActualizarStockMaterial()
         {
-            Console.WriteLine("Ingrese el ID del material:");
-            int id = int.Parse(Console.ReadLine());
+            int id = LeerEntero("Ingrese el ID del material:");
             Material material = materiales.Find(m => m.Id == id);
             if (material == null)
             {
                 Console.WriteLine("Material no encontrado.");
                 return;
             }
-            Console.WriteLine("Ingrese cantidad a agregar o quitar:");
-            int cantidad = int.Parse(Console.ReadLine());
+            int cantidad = LeerEntero("Ingrese cantidad a agregar o quitar:");
+            
+            // Validar que el stock no sea negativo
+            if (material.Stock + cantidad < 0)
+            {
+                Console.WriteLine($"Error: No se puede reducir el stock. Stock actual: {material.Stock}, Cantidad solicitada: {cantidad}");
+                Console.WriteLine("El stock resultante sería negativo.");
+                Thread.Sleep(2000);
+                return;
+            }
+            
             material.ActualizarStock(cantidad);
             Console.WriteLine("Stock actualizado correctamente.");
             Thread.Sleep(1000);
